@@ -6,17 +6,14 @@ plugins {
 android {
     namespace = "com.example.sms_server"
     compileSdk = 36
-
     defaultConfig {
         applicationId = "com.example.sms_server"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -39,7 +36,6 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("org.java-websocket:Java-WebSocket:1.5.3")
     implementation("androidx.core:core-ktx:1.10.1")
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

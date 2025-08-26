@@ -1,48 +1,230 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
 
-    <Switch
-        android:id="@+id/switchServer"
-        android:layout_width="155dp"
-        android:layout_height="47dp"
-        android:layout_marginStart="44dp"
-        android:layout_marginTop="196dp"
-        android:scaleX="1.5"
-        android:scaleY="1.5"
-        android:text="Server ON/OFF"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textStatus" />
+        <TextView
+            android:id="@+id/textStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="SMS Server Control Panel"
+            android:textColor="@android:color/black"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent" />
 
-    <EditText
-        android:id="@+id/editPort"
-        android:layout_width="151dp"
-        android:layout_height="47dp"
-        android:layout_marginStart="36dp"
-        android:hint="Port (default 8070)"
-        android:inputType="number"
-        app:layout_constraintBaseline_toBaselineOf="@id/switchServer"
-        app:layout_constraintStart_toEndOf="@id/switchServer" />
+        <!-- WebSocket Server Section -->
+        <TextView
+            android:id="@+id/webSocketTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="WebSocket Server"
+            android:textColor="@android:color/black"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/textStatus" />
 
-    <TextView
-        android:id="@+id/textStatus"
-        android:layout_width="345dp"
-        android:layout_height="33dp"
-        android:layout_margin="16dp"
-        android:layout_marginTop="60dp"
-        android:layout_marginBottom="24dp"
-        android:text="❌ Server is OFF"
-        android:textColor="@android:color/holo_red_dark"
-        android:textSize="22sp"
-        app:layout_constraintBottom_toTopOf="@+id/switchServer"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        <Switch
+            android:id="@+id/switchWebSocket"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="WebSocket Server"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/webSocketTitle" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <EditText
+            android:id="@+id/editWebSocketPort"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:hint="Port"
+            android:inputType="number"
+            android:text="8070"
+            app:layout_constraintBottom_toBottomOf="@id/switchWebSocket"
+            app:layout_constraintStart_toEndOf="@id/switchWebSocket"
+            app:layout_constraintTop_toTopOf="@id/switchWebSocket" />
+
+        <TextView
+            android:id="@+id/textWebSocketStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Status: OFF"
+            android:textColor="@android:color/holo_red_dark"
+            app:layout_constraintTop_toBottomOf="@id/switchWebSocket" />
+
+        <!-- HTTP API Server Section -->
+        <TextView
+            android:id="@+id/httpApiTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="HTTP API Server"
+            android:textColor="@android:color/black"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/textWebSocketStatus" />
+
+        <Switch
+            android:id="@+id/switchHttpApi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="HTTP API Server"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/httpApiTitle" />
+
+        <EditText
+            android:id="@+id/editHttpApiPort"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:hint="Port"
+            android:inputType="number"
+            android:text="8071"
+            app:layout_constraintBottom_toBottomOf="@id/switchHttpApi"
+            app:layout_constraintStart_toEndOf="@id/switchHttpApi"
+            app:layout_constraintTop_toTopOf="@id/switchHttpApi" />
+
+        <TextView
+            android:id="@+id/textHttpApiStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Status: OFF"
+            android:textColor="@android:color/holo_red_dark"
+            app:layout_constraintTop_toBottomOf="@id/switchHttpApi" />
+
+        <!-- HTTP Web Server Section -->
+        <TextView
+            android:id="@+id/httpWebTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="HTTP Web Server"
+            android:textColor="@android:color/black"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/textHttpApiStatus" />
+
+        <Switch
+            android:id="@+id/switchHttpWeb"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="HTTP Web Server"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/httpWebTitle" />
+
+        <EditText
+            android:id="@+id/editHttpWebPort"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:hint="Port"
+            android:inputType="number"
+            android:text="8072"
+            app:layout_constraintBottom_toBottomOf="@id/switchHttpWeb"
+            app:layout_constraintStart_toEndOf="@id/switchHttpWeb"
+            app:layout_constraintTop_toTopOf="@id/switchHttpWeb" />
+
+        <TextView
+            android:id="@+id/textHttpWebStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Status: OFF"
+            android:textColor="@android:color/holo_red_dark"
+            app:layout_constraintTop_toBottomOf="@id/switchHttpWeb" />
+
+        <!-- Control Buttons -->
+        <Button
+            android:id="@+id/btnRestartAll"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Restart All Services"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textHttpWebStatus" />
+
+        <Button
+            android:id="@+id/btnForceStop"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@android:color/holo_red_dark"
+            android:text="Force Stop All Services"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnRestartAll" />
+
+        <!-- Battery Optimization Section -->
+        <TextView
+            android:id="@+id/textBatteryStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Battery Optimization: Checking..."
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnForceStop" />
+
+        <Button
+            android:id="@+id/btnBatteryOpt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Disable Battery Optimization"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textBatteryStatus" />
+
+        <!-- Heartbeat Status -->
+        <TextView
+            android:id="@+id/textHeartbeat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Heartbeat: Not running"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnBatteryOpt" />
+
+        <!-- Bottom right corner TextView -->
+        <TextView
+            android:id="@+id/textBottomRight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:layout_marginTop="24dp"
+            android:text="Abdullah Al Mamun\nB.A/M.A (English)\n+8801945120109, +8801623454787\nmamun995599@gmail.com"
+            android:textAlignment="center"
+            android:textColor="@color/black"
+            android:textSize="24sp"
+            android:textStyle="italic"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textHeartbeat" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
